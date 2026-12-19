@@ -46,6 +46,6 @@ Run both before opening a PR; both must pass:
 
 - Squash merges only: `gh pr merge <n> --squash --author-email sh@baxang.com`, so the merge uses the maintainer's personal email.
 - Before tagging or releasing, check `git config user.email` is `sh@baxang.com`.
-- CI publishes the gem. After the release PR is merged, push a signed tag from an up-to-date `master`: `git tag -m "Version X.Y.Z" vX.Y.Z && git push origin vX.Y.Z`. The `release` job in `.github/workflows/ruby.yml` then publishes it through RubyGems trusted publishing.
+- CI publishes the gem. After the release PR is merged, push a signed tag from an up-to-date `master`: `git tag -m "Version X.Y.Z" vX.Y.Z && git push origin vX.Y.Z`. The `release` job in `.github/workflows/ruby.yml` then waits for the maintainer to approve it on GitHub (Actions → the tag's run → Review deployments), and publishes through RubyGems trusted publishing.
 - Never run `gem push` or `rake release` locally.
 - Never rewrite `master` history to fix old commits.
