@@ -1,6 +1,6 @@
 ## CHANGELOG
 
-### Unreleased
+### 0.2.0
  - `.validate` accepts the same `parts:` and `part_length:` options as `.generate`. The positional form still works. ([#20](https://github.com/baxang/coupon-code/pull/20))
 
 ### 0.1.0
