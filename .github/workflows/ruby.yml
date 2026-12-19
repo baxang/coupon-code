@@ -64,6 +64,8 @@ jobs:
 
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
+          # Don't raise this without checking its RubyGems version. From 4.1, `gem push`
+          # on GitHub Actions installs and runs an unpinned signing tool (sigstore-cli).
           ruby-version: '4.0'
 
       # Plain `gem` commands on purpose: `bundle install` would run third-party gem
